@@ -14,10 +14,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: colab-keepalive
-  cancel-in-progress: false
-
 jobs:
   keepalive:
     runs-on: ubuntu-latest
