@@ -1,0 +1,42 @@
+name: colab-keepalive
+
+# Colab T4 心跳保活：每小时用 google-colab-cli 往 Colab 内核发一次心跳（kernel activity），
+# 防止 90 分钟闲置回收。完全在 GitHub Actions 跑，不依赖本机开机。
+#
+# 启用条件：仓库 Secrets 里配置 COLAB_TOKEN_JSON（google-colab-cli 的 OAuth token JSON）。
+# 未配置时本 workflow 只打印一条 notice 并正常退出，不会报红。
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colab-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COLAB_TOKEN_JSON: ${{ secrets.COLAB_TOKEN_JSON }}
+      COLAB_SESSION: ${{ vars.COLAB_SESSION }}
+      COLAB_GPU: ${{ vars.COLAB_GPU }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore colab-cli session state
+        uses: actions/cache@v4
+        with:
+          path: ~/.config/colab-cli/sessions.json
+          key: colab-sessions-${{ github.run_id }}
+          restore-keys: |
+            colab-sessions-
+
+      - name: Keepalive
+        run: bash scripts/colab_keepalive.sh

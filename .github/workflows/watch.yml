@@ -1,0 +1,49 @@
+name: watch
+
+# 常开探针：每 10 分钟读公告板 + 探测聚合入口，把结果推到 status 分支。
+# 用途：本机关机时也能从 raw.githubusercontent.com/musehelper26/muse-ops/status/status.json 看在线情况。
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/watch.py'
+      - '.github/workflows/watch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NTFY_TOPIC: muse-t4-cluster-5f2c9b
+      AGG_URL: ${{ vars.AGG_URL }}
+      COLAB_URL: ${{ vars.COLAB_URL }}
+      COLAB_API_KEY: ${{ secrets.COLAB_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Probe
+        run: python3 scripts/watch.py
+
+      - name: Publish status.json to status branch
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan status
+          git add -f status.json
+          git commit -m "status $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push --force origin status
