@@ -1,0 +1,67 @@
+{
+ "updated_at": "2027-01-02T12:37:28Z",
+ "updated_at_cst": "2027-01-02 20:37:28 +0800",
+ "runner": {
+  "host": "runnervmtxfie",
+  "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "run_id": "53298391623",
+  "event": "schedule",
+  "repo": "musehelper26/muse-ops"
+ },
+ "board": {
+  "topic": "muse-t4-cluster-5f2c9b",
+  "ok": true,
+  "count": 103,
+  "agg": null,
+  "colab": {
+   "url": "https://myrxj-136-85-174-132.free.pinggy.net",
+   "time": 1798883830
+  },
+  "http": 200,
+  "last_messages": [
+   {
+    "time": 1798882268,
+    "text": "status {\"ts\":\"2027-01-02 17:31:05\",\"agg\":\"\",\"agg_ok\":false,\"colab_ok\":false,\"colab_model_healthy\":null,\"gateway_ok\":null,\"daemon_ok\":null,\"radeon\":\"stopped\",\"al"
+   },
+   {
+    "time": 1798882562,
+    "text": "status {\"ts\":\"2027-01-02 17:35:59\",\"agg\":\"\",\"agg_ok\":false,\"colab_ok\":false,\"colab_model_healthy\":null,\"gateway_ok\":null,\"daemon_ok\":null,\"radeon\":\"stopped\",\"al"
+   },
+   {
+    "time": 1798882861,
+    "text": "status {\"ts\":\"2027-01-02 17:40:59\",\"agg\":\"\",\"agg_ok\":false,\"colab_ok\":false,\"colab_model_healthy\":null,\"gateway_ok\":null,\"daemon_ok\":null,\"radeon\":\"stopped\",\"al"
+   },
+   {
+    "time": 1798883164,
+    "text": "status {\"ts\":\"2027-01-02 17:46:02\",\"agg\":\"\",\"agg_ok\":false,\"colab_ok\":false,\"colab_model_healthy\":null,\"gateway_ok\":null,\"daemon_ok\":null,\"radeon\":\"stopped\",\"al"
+   },
+   {
+    "time": 1798883462,
+    "text": "status {\"ts\":\"2027-01-02 17:50:59\",\"agg\":\"\",\"agg_ok\":false,\"colab_ok\":false,\"colab_model_healthy\":null,\"gateway_ok\":null,\"daemon_ok\":null,\"radeon\":\"stopped\",\"al"
+   },
+   {
+    "time": 1798883830,
+    "text": "colab https://myrxj-136-85-174-132.free.pinggy.net"
+   }
+  ]
+ },
+ "probes": {
+  "agg_status": {
+   "ok": null,
+   "note": "no agg url (board empty & AGG_URL unset)"
+  },
+  "colab_models": {
+   "url": "https://myrxj-136-85-174-132.free.pinggy.net/v1/models",
+   "ok": false,
+   "http": null,
+   "ms": 172,
+   "models": [],
+   "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+  }
+ },
+ "inputs": {
+  "agg_from_env": false,
+  "colab_from_env": false,
+  "colab_api_key_set": false
+ }
+}
